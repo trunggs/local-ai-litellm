@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: litellm-postgres
+    restart: always
+
+    environment:
+      POSTGRES_USER: litellm
+      POSTGRES_PASSWORD: litellm_password
+      POSTGRES_DB: litellm
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
+
+  litellm:
+    image: ghcr.io/berriai/litellm:main-latest
+    container_name: litellm
+    restart: always
+
+    depends_on:
+      - postgres
+
+    ports:
+      - "4000:4000"
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    environment:
+      STORE_MODEL_IN_DB: "True"
+      LITELLM_MASTER_KEY: "Greensyste111"
+      DATABASE_URL: "postgresql://litellm:litellm_password@postgres:5432/litellm"
+
+    volumes:
+      - ./config.yaml:/app/config.yaml
+
+    command: --config /app/config.yaml

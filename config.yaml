@@ -1,0 +1,29 @@
+litellm_settings:
+  drop_params: true
+model_list:
+  - model_name: qwen-local
+    litellm_params:
+      model: ollama/qwen2.5:7b
+      api_base: http://192.168.1.37:11434
+  - model_name: gemma4-local
+    litellm_params:
+      model: ollama/gemma4:e4b
+      api_base: http://192.168.1.37:11434
+  - model_name: claude-opus-4-7
+    litellm_params:
+      model: ollama/gemma4:e4b
+      api_base: http://192.168.1.37:11434
+  - model_name: claude-opus-4-8
+    litellm_params:
+      model: openai/qwen3.5-9b
+      api_base: http://192.168.1.37:1234/v1
+      api_key: sk-lm-rCgYwd0L:UQes92IckzOI048YPPeB
+  - model_name: qwen-local-lms
+    litellm_params:
+      model: openai/qwen3.5-9b
+      api_base: http://192.168.1.37:1234/v1
+      api_key: sk-lm-rCgYwd0L:UQes92IckzOI048YPPeB
+  - model_name: translategemma-local
+    litellm_params:
+      model: ollama/translategemma:4b
+      api_base: http://192.168.1.37:11434
